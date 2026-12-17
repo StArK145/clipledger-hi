@@ -20,24 +20,17 @@ class KokoroTTSProvider(TTSProvider):
         self.voices_path = self.cache_dir / "voices-v1.0.bin"
 
     def _phonemize_hindi(self, text: str) -> str:
-        try:
-            from misaki import espeak
+        import subprocess
 
-            g2p = espeak.EspeakFallback(language="hi")
-            phonemes, _ = g2p(text)
-        except ImportError:
-            import subprocess
-
-            proc = subprocess.run(
-                ["espeak-ng", "-v", "hi", "-q", "--ipa=3"],
-                input=text,
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
-                check=True,
-            )
-            phonemes = " ".join(proc.stdout.split())
-
+        proc = subprocess.run(
+            ["espeak-ng", "-v", "hi", "-q", "--ipa=3"],
+            input=text,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        phonemes = " ".join(proc.stdout.split())
         if not phonemes or not phonemes.strip():
             raise RuntimeError("Hindi G2P produced empty phoneme string.")
         return phonemes
@@ -54,14 +47,22 @@ class KokoroTTSProvider(TTSProvider):
         import soundfile as sf
         from kokoro_onnx import Kokoro
 
-        phonemes = self._phonemize_hindi(text)
         kokoro = Kokoro(str(self.model_path), str(self.voices_path))
-        samples, sample_rate = kokoro.create(
-            phonemes,
-            voice=voice_id,
-            speed=speed,
-            is_phonemes=True,
-        )
+        try:
+            samples, sample_rate = kokoro.create(
+                text,
+                voice=voice_id,
+                speed=speed,
+                lang="hi",
+            )
+        except Exception:  # noqa: BLE001
+            phonemes = self._phonemize_hindi(text)
+            samples, sample_rate = kokoro.create(
+                phonemes,
+                voice=voice_id,
+                speed=speed,
+                is_phonemes=True,
+            )
 
         out_wav.parent.mkdir(parents=True, exist_ok=True)
         sf.write(str(out_wav), samples, sample_rate)

@@ -1,0 +1,44 @@
+name: Submit Coding Tutorial Source
+description: Submit a YouTube transcript (.vtt/text), single article URL, or official doc for ClipLedger-HI drafting.
+title: "[Tutorial]: "
+labels: ["tutorial-intake"]
+body:
+  - type: dropdown
+    id: source_type
+    attributes:
+      label: Source Type
+      description: Select the type of coding tutorial source.
+      options:
+        - youtube_manual
+        - web_article
+        - official_doc
+    validations:
+      required: true
+
+  - type: input
+    id: source_url
+    attributes:
+      label: Source URL
+      description: Canonical URL of the tutorial, video, or documentation page.
+      placeholder: "https://docs.python.org/3/whatsnew/3.13.html"
+    validations:
+      required: true
+
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Short descriptive title for the series.
+      placeholder: "Python 3.13 Free-Threaded Mode"
+    validations:
+      required: true
+
+  - type: textarea
+    id: transcript_or_notes
+    attributes:
+      label: Transcript or Notes
+      description: For youtube_manual, paste the transcript or .vtt captions here (never fetched via unofficial scrapers).
+      placeholder: "WEBVTT\n00:00:00.000 --> 00:00:04.000\n..."
+    validations:
+      required: false
+

@@ -1,0 +1,117 @@
+name: Render and Publish Short
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "episodes/**/approved.json"
+  workflow_dispatch:
+    inputs:
+      episode_slug:
+        description: "Episode slug under episodes/ (e.g. sample-dry-run)"
+        required: true
+        default: "sample-dry-run"
+        type: string
+      dry_run:
+        description: "Skip YouTube/Telegram/Supabase writes"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  render-and-publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || vars.DRY_RUN || 'false' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install system media & Hindi font dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng fonts-noto-core fontconfig
+          fc-cache -f
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "video_engine/package.json"
+
+      - name: Install HyperFrames & GSAP
+        working-directory: video_engine
+        run: npm install --no-audit --no-fund
+
+      - name: Cache Kokoro-82M ONNX weights
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/clipledger/models
+          key: kokoro-82m-v1.0-onnx
+
+      - name: Ensure Kokoro-82M ONNX weights
+        run: python scripts/download_models.py
+
+      - name: Resolve target episode slugs
+        id: resolve
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "slugs=${{ inputs.episode_slug }}" >> "$GITHUB_OUTPUT"
+          else
+            SLUGS=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'episodes/**/approved.json' \
+              | xargs -r -n1 dirname | xargs -r -n1 basename | tr '\n' ' ')
+            echo "slugs=${SLUGS}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Render and publish episodes
+        shell: bash
+        run: |
+          for slug in ${{ steps.resolve.outputs.slugs }}; do
+            if [ -n "$slug" ]; then
+              echo "Processing episode: $slug (DRY_RUN=$DRY_RUN)"
+              python scripts/run_render.py --episode-slug "$slug"
+            fi
+          done
+
+      - name: Upload rendered artifacts on DRY_RUN
+        if: env.DRY_RUN == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: rendered-dry-run-outputs
+          path: |
+            video_engine/build/**/*.mp4
+            video_engine/build/**/*.srt
+            video_engine/build/**/*.cover.png
+          if-no-files-found: warn
+
+      - name: Clean ephemeral build outputs
+        if: always()
+        run: rm -rf video_engine/build/*
+

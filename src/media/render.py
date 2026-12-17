@@ -88,7 +88,7 @@ def mux_audio_loudnorm(raw_mp4: Path, wav_path: Path, final_mp4: Path, target_lu
             "-b:a",
             "192k",
             "-af",
-            f"loudnorm=I={target_lufs}:TP=-1.5:LRA=11",
+            f"loudnorm=I={target_lufs}:TP=-1.5:LRA=11,apad",
             "-shortest",
             str(final_mp4),
         ],

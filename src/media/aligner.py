@@ -102,12 +102,12 @@ def fetch_groq_word_timestamps(wav_path: Path, model: str = "whisper-large-v3") 
         "Authorization": f"Bearer {settings.groq_api_key}",
         "User-Agent": USER_AGENT,
     }
-    data = [
-        ("model", model),
-        ("language", "hi"),
-        ("response_format", "verbose_json"),
-        ("timestamp_granularities[]", "word"),
-    ]
+    data = {
+        "model": model,
+        "language": "hi",
+        "response_format": "verbose_json",
+        "timestamp_granularities[]": "word",
+    }
     with wav_path.open("rb") as fh:
         files = {"file": (wav_path.name, fh, "audio/wav")}
         resp = httpx.post(

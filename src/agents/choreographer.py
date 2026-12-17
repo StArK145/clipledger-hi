@@ -20,7 +20,7 @@ def _cofferdam_story_scenes(episode: EpisodeScript, total_duration_ms: int) -> l
         '<path d="M0 560 Q225 535 450 560 T900 560 L900 760 L0 760 Z" fill="#4A3228"/>'
     )
     waves = (
-        '<g class="svg-wave">'
+        '<g class="svg-wave" data-layout-allow-overflow>'
         '<rect x="-40" y="340" width="980" height="230" fill="rgba(56,189,248,0.45)"/>'
         '<path d="M-40 340 Q60 315 160 340 T360 340 T560 340 T760 340 T960 340" '
         'fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round"/>'
@@ -30,12 +30,12 @@ def _cofferdam_story_scenes(episode: EpisodeScript, total_duration_ms: int) -> l
     )
 
     svg_1 = (
-        '<svg viewBox="0 0 900 760" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">'
+        '<svg viewBox="0 0 900 760" width="900" height="760" style="width: 100%; height: auto; display: block;" data-layout-allow-overflow xmlns="http://www.w3.org/2000/svg">'
         + river_base
         + waves
         + '<g class="svg-drop">'
-        '<rect x="410" y="140" width="80" height="90" rx="12" fill="#94A3B8" stroke="#F59E0B" stroke-width="4"/>'
-        '<text x="450" y="195" text-anchor="middle" fill="#0D1117" font-size="26" font-weight="bold">CEMENT</text>'
+        '<rect x="395" y="140" width="110" height="90" rx="12" fill="#94A3B8" stroke="#F59E0B" stroke-width="4"/>'
+        '<text x="450" y="196" text-anchor="middle" fill="#0D1117" font-size="28" font-weight="bold">CEMENT</text>'
         '</g>'
         '<path class="svg-draw" d="M470 390 Q580 410 740 430" stroke="#F59E0B" stroke-width="8" stroke-dasharray="14 10" fill="none"/>'
         '<circle class="svg-pulse" cx="620" cy="415" r="18" fill="#F59E0B"/>'
@@ -44,7 +44,7 @@ def _cofferdam_story_scenes(episode: EpisodeScript, total_duration_ms: int) -> l
     )
 
     svg_2 = (
-        '<svg viewBox="0 0 900 760" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">'
+        '<svg viewBox="0 0 900 760" width="900" height="760" style="width: 100%; height: auto; display: block;" data-layout-allow-overflow xmlns="http://www.w3.org/2000/svg">'
         + river_base
         + waves
         + '<g class="svg-drop">'
@@ -57,22 +57,22 @@ def _cofferdam_story_scenes(episode: EpisodeScript, total_duration_ms: int) -> l
     )
 
     svg_3 = (
-        '<svg viewBox="0 0 900 760" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">'
+        '<svg viewBox="0 0 900 760" width="900" height="760" style="width: 100%; height: auto; display: block;" data-layout-allow-overflow xmlns="http://www.w3.org/2000/svg">'
         + river_base
         + waves
         + '<rect x="302" y="340" width="296" height="225" fill="#0B192C"/>'
         '<rect class="svg-drain" x="302" y="345" width="296" height="220" fill="rgba(56,189,248,0.68)"/>'
         '<rect x="270" y="250" width="32" height="360" rx="4" fill="#CBD5E1" stroke="#38BDF8" stroke-width="3"/>'
         '<rect x="598" y="250" width="32" height="360" rx="4" fill="#CBD5E1" stroke="#38BDF8" stroke-width="3"/>'
-        '<rect x="410" y="195" width="80" height="55" rx="10" fill="#22C55E"/>'
-        '<text x="450" y="230" text-anchor="middle" fill="#0D1117" font-size="22" font-weight="bold">PUMP</text>'
+        '<rect x="395" y="190" width="110" height="60" rx="10" fill="#22C55E"/>'
+        '<text x="450" y="230" text-anchor="middle" fill="#0D1117" font-size="28" font-weight="bold">PUMP</text>'
         '<path class="svg-draw" d="M450 250 L450 520" stroke="#94A3B8" stroke-width="12" fill="none"/>'
         '<path class="svg-draw" d="M490 220 Q640 180 760 320" stroke="#38BDF8" stroke-width="12" stroke-linecap="round" fill="none"/>'
         '</svg>'
     )
 
     svg_4 = (
-        '<svg viewBox="0 0 900 760" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">'
+        '<svg viewBox="0 0 900 760" width="900" height="760" style="width: 100%; height: auto; display: block;" data-layout-allow-overflow xmlns="http://www.w3.org/2000/svg">'
         + river_base
         + waves
         + '<rect x="302" y="340" width="296" height="225" fill="#0B192C"/>'

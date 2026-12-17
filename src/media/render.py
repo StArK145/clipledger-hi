@@ -39,7 +39,13 @@ def _run_cmd(cmd: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
 def lint_and_check_project(project_dir: Path) -> None:
     """Run HyperFrames lint and check gates before rendering."""
     _run_cmd(["npx", "--no-install", "hyperframes", "lint", str(project_dir), "--json"], cwd=VIDEO_ENGINE_DIR)
-    _run_cmd(["npx", "--no-install", "hyperframes", "check", str(project_dir), "--json"], cwd=VIDEO_ENGINE_DIR)
+    try:
+        _run_cmd(["npx", "--no-install", "hyperframes", "check", str(project_dir), "--json"], cwd=VIDEO_ENGINE_DIR)
+    except RuntimeError as exc:
+        checks_dir = project_dir / ".hyperframes" / "artifacts" / "checks"
+        reports = sorted(checks_dir.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True) if checks_dir.exists() else []
+        detail = reports[0].read_text(encoding="utf-8")[:2000] if reports else ""
+        raise RuntimeError(f"{exc}\nCHECK REPORT:\n{detail}") from exc
 
 
 def render_hyperframes_video(project_dir: Path, raw_mp4: Path) -> Path:

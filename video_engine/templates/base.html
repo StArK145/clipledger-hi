@@ -354,6 +354,46 @@
           );
         }
 
+        const svgDrops = clip.querySelectorAll(".svg-drop");
+        if (svgDrops.length > 0) {
+          masterTl.fromTo(
+            svgDrops,
+            { y: -160, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.75, stagger: 0.18, ease: "bounce.out" },
+            startSec + 0.2
+          );
+        }
+
+        const svgRises = clip.querySelectorAll(".svg-rise");
+        if (svgRises.length > 0) {
+          masterTl.fromTo(
+            svgRises,
+            { y: 180, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.9, stagger: 0.2, ease: "power3.out" },
+            startSec + 0.25
+          );
+        }
+
+        const svgDrains = clip.querySelectorAll(".svg-drain");
+        if (svgDrains.length > 0) {
+          masterTl.fromTo(
+            svgDrains,
+            { y: 0, opacity: 0.92 },
+            { y: 170, opacity: 0.12, duration: 1.2, ease: "power2.inOut" },
+            startSec + 0.3
+          );
+        }
+
+        const svgWaves = clip.querySelectorAll(".svg-wave");
+        if (svgWaves.length > 0) {
+          masterTl.fromTo(
+            svgWaves,
+            { x: -30 },
+            { x: 30, duration: 1.8, ease: "sine.inOut" },
+            startSec
+          );
+        }
+
         const staggerItems = clip.querySelectorAll(".stagger-item");
         if (staggerItems.length > 0) {
           masterTl.fromTo(

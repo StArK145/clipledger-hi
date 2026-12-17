@@ -1,0 +1,28 @@
+<section
+  class="clip scene-clip"
+  id="{{ scene.scene_id | e }}"
+  data-start="{{ start_sec }}"
+  data-duration="{{ duration_sec }}"
+  data-track-index="1"
+>
+  <div class="scene-inner" style="gap: 20px;">
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <span class="part-pill">{{ part_label | e }}</span>
+      <span style="font-family: var(--font-code); font-size: 24px; color: var(--accent-primary); font-weight: 700;">
+        {{ scene.heading | e }}
+      </span>
+    </div>
+
+    <div class="iso-card" style="padding: 18px; overflow: hidden; background: var(--bg-primary);">
+      {% if scene.svg_markup %}
+      {{ scene.svg_markup | safe }}
+      {% endif %}
+    </div>
+
+    {% if scene.subtext %}
+    <p class="subtext" style="text-align: center; color: var(--text-primary); font-weight: 700; font-size: 40px;">
+      {{ scene.subtext | e }}
+    </p>
+    {% endif %}
+  </div>
+</section>

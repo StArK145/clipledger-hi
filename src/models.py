@@ -79,7 +79,7 @@ class WordTimestamp(BaseModel):
 
 class SceneBlock(BaseModel):
     scene_id: str
-    template: Literal["hook_title", "concept_card", "code_diff", "flow_diagram", "stat_compare"]
+    template: Literal["hook_title", "concept_card", "code_diff", "flow_diagram", "stat_compare", "story_scene"]
     start_ms: int = Field(ge=0)
     duration_ms: int = Field(ge=1500, le=18000)
     heading: str
@@ -89,6 +89,7 @@ class SceneBlock(BaseModel):
     code_after: Optional[str] = None
     bar_values: list[dict[str, str | float]] = Field(default_factory=list, max_length=4)
     highlight_words: list[str] = Field(default_factory=list, max_length=6)
+    svg_markup: Optional[str] = None
 
 
 class SceneSpec(BaseModel):

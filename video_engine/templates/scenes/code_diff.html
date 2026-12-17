@@ -11,7 +11,7 @@
     <p class="subtext">{{ scene.subtext | e }}</p>
     {% endif %}
     {% if scene.code_before %}
-    <div class="card" style="border-color: var(--accent-warn);">
+    <div class="card stagger-item" style="border-color: var(--accent-warn);">
       <div style="font-family: var(--font-code); font-size: 24px; color: var(--accent-warn); margin-bottom: 12px; font-weight: 700;">
         BEFORE
       </div>
@@ -19,7 +19,7 @@
     </div>
     {% endif %}
     {% if scene.code_after %}
-    <div class="card" style="border-color: var(--accent-secondary);">
+    <div class="card stagger-item" style="border-color: var(--accent-secondary);">
       <div style="font-family: var(--font-code); font-size: 24px; color: var(--accent-secondary); margin-bottom: 12px; font-weight: 700;">
         AFTER
       </div>

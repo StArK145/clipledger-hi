@@ -6,13 +6,22 @@
   data-track-index="1"
 >
   <div class="scene-inner">
-    <span class="part-pill">{{ part_label | e }}</span>
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <span class="part-pill">{{ part_label | e }}</span>
+      <svg class="svg-pulse" width="84" height="84" viewBox="0 0 84 84" fill="none" aria-hidden="true">
+        <circle cx="42" cy="42" r="36" stroke="var(--accent-primary)" stroke-width="3" stroke-dasharray="8 6" />
+        <circle cx="42" cy="42" r="22" fill="color-mix(in srgb, var(--accent-primary) 20%, transparent)" stroke="var(--accent-secondary)" stroke-width="3" />
+        <path class="svg-draw" d="M36 30 L56 42 L36 54 Z" fill="var(--accent-primary)" />
+      </svg>
+    </div>
+
     <h1 class="heading" style="font-size: calc(var(--title-px) * 1.12); color: var(--text-primary);">
       {{ scene.heading | e }}
     </h1>
+
     {% if scene.subtext %}
-    <div class="card" style="border-color: var(--accent-primary);">
-      <p class="subtext" style="color: var(--text-primary);">{{ scene.subtext | e }}</p>
+    <div class="iso-card" style="border-color: var(--accent-primary);">
+      <p class="subtext" style="color: var(--text-primary); font-weight: 600;">{{ scene.subtext | e }}</p>
     </div>
     {% endif %}
   </div>

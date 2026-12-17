@@ -6,15 +6,25 @@
   data-track-index="1"
 >
   <div class="scene-inner">
-    <h2 class="heading" style="color: var(--accent-primary);">{{ scene.heading | e }}</h2>
+    <div style="display: flex; align-items: center; gap: 20px;">
+      <svg class="svg-pulse" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="8" y="8" width="48" height="48" rx="14" stroke="var(--accent-primary)" stroke-width="3" fill="color-mix(in srgb, var(--accent-primary) 15%, transparent)" />
+        <path class="svg-draw" d="M22 32 L30 40 L44 24" stroke="var(--accent-secondary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <h2 class="heading" style="color: var(--accent-primary);">{{ scene.heading | e }}</h2>
+    </div>
+
     {% if scene.subtext %}
     <p class="subtext">{{ scene.subtext | e }}</p>
     {% endif %}
+
     {% if scene.items %}
-    <div class="card" style="display: flex; flex-direction: column; gap: 20px;">
+    <div class="iso-card" style="display: flex; flex-direction: column; gap: 22px;">
       {% for item in scene.items %}
-      <div style="display: flex; align-items: flex-start; gap: 18px; font-size: var(--body-px); line-height: 1.35;">
-        <span style="color: var(--accent-secondary); font-family: var(--font-code); font-weight: 700;">0{{ loop.index }}</span>
+      <div class="stagger-item" style="display: flex; align-items: flex-start; gap: 20px; font-size: var(--body-px); line-height: 1.35;">
+        <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 52px; height: 52px; border-radius: 14px; background: color-mix(in srgb, var(--accent-secondary) 18%, transparent); border: 2px solid var(--accent-secondary); color: var(--accent-secondary); font-family: var(--font-code); font-size: 28px; font-weight: 700;">
+          0{{ loop.index }}
+        </span>
         <span style="color: var(--text-primary);">{{ item | e }}</span>
       </div>
       {% endfor %}

@@ -52,7 +52,8 @@ def run_render_for_episode(approved_path: Path, dry_run: bool = False, cleanup_b
         if bundle.voice_provider == "piper"
         else KokoroTTSProvider(cache_dir=settings.cache_dir)
     )
-    tts_res = provider.synthesize(tts_text, wav_path, voice_id=bundle.voice_id)
+    tts_speed = float(settings.theme.get("audio", {}).get("speed", 1.08))
+    tts_res = provider.synthesize(tts_text, wav_path, voice_id=bundle.voice_id, speed=tts_speed)
 
     total_duration_ms = max(24000, min(38000, tts_res.duration_ms + 800))
     captions = align_audio_to_display(

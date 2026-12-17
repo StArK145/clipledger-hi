@@ -47,18 +47,34 @@ def compose_hyperframes_html(
             )
         )
 
-    # Ensure sequential caption clips do not overlap on track 2
-    captions_ctx: list[dict[str, Any]] = []
+    # Group sequential words into 3-word kinetic caption phrases (non-overlapping on track 2)
+    sanitized_words: list[dict[str, Any]] = []
     prev_end_ms = 0
     for cap in spec.captions:
         s_ms = max(cap.start_ms, prev_end_ms)
-        e_ms = max(cap.end_ms, s_ms + 40)
+        e_ms = max(cap.end_ms, s_ms + 60)
         prev_end_ms = e_ms
-        captions_ctx.append(
+        sanitized_words.append(
             {
                 "word": cap.word,
+                "start_ms": s_ms,
+                "end_ms": e_ms,
                 "start_sec": _sec(s_ms),
                 "duration_sec": _sec(e_ms - s_ms),
+            }
+        )
+
+    caption_phrases: list[dict[str, Any]] = []
+    phrase_size = 3
+    for i in range(0, len(sanitized_words), phrase_size):
+        chunk = sanitized_words[i : i + phrase_size]
+        p_start = chunk[0]["start_ms"]
+        p_end = chunk[-1]["end_ms"]
+        caption_phrases.append(
+            {
+                "start_sec": _sec(p_start),
+                "duration_sec": _sec(max(120, p_end - p_start)),
+                "words": chunk,
             }
         )
 
@@ -77,7 +93,7 @@ def compose_hyperframes_html(
         spec=spec,
         total_duration_sec=_sec(spec.total_duration_ms),
         scenes_rendered=scenes_rendered,
-        captions=captions_ctx,
+        caption_phrases=caption_phrases,
         gsap_src=gsap_src,
     )
 

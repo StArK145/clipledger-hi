@@ -3,79 +3,79 @@
   "approved_by": "clipledger-maintainer",
   "voice_provider": "kokoro",
   "voice_id": "hf_alpha",
-  "playlist_title": "Python Data Structures in Hindi",
+  "playlist_title": "Engineering & Tech Explained in Hindi",
   "claim_ledger": {
-    "source_url": "https://en.wikipedia.org/wiki/Hash_table",
-    "source_title": "Hash table — Wikipedia",
+    "source_url": "https://en.wikipedia.org/wiki/Cofferdam",
+    "source_title": "Cofferdam — Wikipedia",
     "license_name": "CC BY-SA 4.0",
     "attribution_line": "Source: Wikipedia (CC BY-SA 4.0)",
     "claims": [
       {
         "claim_id": "c1",
-        "claim": "A hash table maps keys to values using a hash function to compute an array index.",
-        "exact_quote": "A hash table uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found.",
-        "url": "https://en.wikipedia.org/wiki/Hash_table",
+        "claim": "A cofferdam is a temporary watertight enclosure pumped dry to allow construction below the waterline.",
+        "exact_quote": "A cofferdam is an enclosure built within a body of water to allow the enclosed area to be pumped out.",
+        "url": "https://en.wikipedia.org/wiki/Cofferdam",
         "published_or_checked_date": "2026-12-17"
       },
       {
         "claim_id": "c2",
-        "claim": "Average-case lookup time complexity in a well-dimensioned hash table is O(1).",
-        "exact_quote": "In a well-dimensioned hash table, the average time complexity for each lookup is independent of the number of elements stored in the table.",
-        "url": "https://en.wikipedia.org/wiki/Hash_table",
+        "claim": "Interlocking steel sheet piles are driven into the riverbed to form a sealed perimeter.",
+        "exact_quote": "Cofferdams are commonly constructed using steel sheet piles driven into the bed to create a watertight barrier.",
+        "url": "https://en.wikipedia.org/wiki/Cofferdam",
         "published_or_checked_date": "2026-12-17"
       },
       {
         "claim_id": "c3",
-        "claim": "Linear search in an unsorted list takes O(n) time in the average and worst case.",
-        "exact_quote": "Linear search runs in at worst linear time and makes at most n comparisons, where n is the length of the list.",
-        "url": "https://en.wikipedia.org/wiki/Hash_table",
+        "claim": "Once pumped dry, engineers pour concrete and build permanent bridge piers in a dry work environment.",
+        "exact_quote": "This pumping creates a dry working environment so that the major construction work can be carried out safely.",
+        "url": "https://en.wikipedia.org/wiki/Cofferdam",
         "published_or_checked_date": "2026-12-17"
       }
     ]
   },
   "episode": {
     "slug": "sample-dry-run",
-    "series_id": "python-hash-table-series",
+    "series_id": "river-bridge-cofferdam-series",
     "part_number": 1,
-    "title_hi": "Python dict O(1) में कैसे ढूँढता है? List से इतना तेज़ क्यों! #shorts",
-    "description_summary_hi": "जानिए Python dictionary hash function की मदद से O(1) average lookup कैसे करती है, जबकि list search O(n) लेता है।",
-    "hook_line": "10 लाख आइटम में भी Python dict एक झटके में डेटा कैसे ढूँढ लेती है?",
+    "title_hi": "बहती नदी के बीच Bridge का Pillar कैसे बनता है? Cofferdam का कमाल! #shorts",
+    "description_summary_hi": "जानिए engineers तेज़ बहती नदी के अंदर पानी रोककर सूखी जगह कैसे बनाते हैं और bridge के मज़बूत pillars खड़े करते हैं।",
+    "hook_line": "तेज़ बहती नदी के बीचों-बीच इंजीनियर कंक्रीट का पिलर कैसे खड़ा करते हैं?",
     "lines": [
       {
         "line_id": 1,
-        "tts_text": "दस लाख आइटम में भी पाइथन डिक्ट एक झटके में डेटा कैसे ढूँढ लेती है?",
-        "display_text": "10 लाख आइटम में भी Python dict एक झटके में डेटा कैसे ढूँढ लेती है?",
+        "tts_text": "तेज़ बहती नदी के बीचों-बीच इंजीनियर कंक्रीट का पिलर कैसे खड़ा करते हैं?",
+        "display_text": "तेज़ बहती नदी के बीचों-बीच engineers concrete का pillar कैसे खड़ा करते हैं?",
         "claim_refs": ["c1"]
       },
       {
         "line_id": 2,
-        "tts_text": "लिस्ट में सर्च करने पर पाइथन हर एक एलिमेंट चेक करता है, यानी ओ ऑफ एन टाइम लगता है।",
-        "display_text": "list में search करने पर Python हर element check करता है, यानी O(n) time लगता है।",
-        "claim_refs": ["c3"]
-      },
-      {
-        "line_id": 3,
-        "tts_text": "लेकिन डिक्शनरी की को हैश फंक्शन से सीधे ऐरे इंडेक्स में बदल देती है।",
-        "display_text": "लेकिन dict key को hash function से सीधे array index में बदल देती है।",
+        "tts_text": "अगर सीधे पानी में सीमेंट डाला जाए, तो तेज़ बहाव सारा मटीरियल बहा ले जाएगा।",
+        "display_text": "अगर सीधे पानी में cement डाला जाए, तो तेज़ बहाव सारा material बहा ले जाएगा।",
         "claim_refs": ["c1"]
       },
       {
-        "line_id": 4,
-        "tts_text": "इसलिए एवरेज लुकअप टाइम ओ ऑफ वन रहता है, चाहे डेटा कितना भी बड़ा हो।",
-        "display_text": "इसलिए average lookup time O(1) रहता है, चाहे data कितना भी बड़ा हो।",
+        "line_id": 3,
+        "tts_text": "इसलिए इंजीनियर पहले नदी के अंदर स्टील की इंटरलॉकिंग शीट्स ठोककर एक गोल दीवार बनाते हैं, जिसे कॉफ़रडैम कहते हैं।",
+        "display_text": "इसलिए engineers नदी में steel sheet piles ठोककर एक sealed दीवार बनाते हैं, जिसे Cofferdam कहते हैं।",
         "claim_refs": ["c2"]
       },
       {
+        "line_id": 4,
+        "tts_text": "फिर हाई पावर पंप से अंदर का सारा पानी बाहर निकालकर सूखा गड्ढा तैयार किया जाता है।",
+        "display_text": "फिर high-power water pump से अंदर का सारा पानी बाहर निकालकर dry workspace बनाया जाता है।",
+        "claim_refs": ["c1", "c3"]
+      },
+      {
         "line_id": 5,
-        "tts_text": "जब तेज़ की लुकअप चाहिए, तो लिस्ट नहीं डिक्ट चुनें।",
-        "display_text": "जब fast key lookup चाहिए, तो list नहीं dict चुनें।",
-        "claim_refs": ["c2", "c3"]
+        "tts_text": "इसी सूखी जगह में मज़बूत पिलर ढालकर ऊपर ब्रिज खड़ा होता है।",
+        "display_text": "इसी सूखी जगह में मज़बूत bridge pillar ढालकर ऊपर पूरा पुल खड़ा होता है।",
+        "claim_refs": ["c3"]
       }
     ],
-    "code_snippet": "# List: O(n)\nfound = 'user_99' in users_list\n\n# Dict: O(1) avg\nfound = 'user_99' in users_dict",
-    "code_lang": "python",
+    "code_snippet": null,
+    "code_lang": null,
     "source_badge": "Source: Wikipedia (CC BY-SA 4.0)",
-    "youtube_tags": ["python", "coding", "hindi", "datastructures", "shorts"],
-    "estimated_words": 72
+    "youtube_tags": ["engineering", "hindi", "bridge", "cofferdam", "shorts"],
+    "estimated_words": 82
   }
 }

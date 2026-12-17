@@ -57,18 +57,28 @@ def _build_deterministic_scenes(episode: EpisodeScript, total_duration_ms: int) 
             )
         )
 
+    is_code_episode = bool(episode.code_snippet)
+    bar_values = (
+        [
+            {"label": "List Search", "value": "O(n)", "pct": 92},
+            {"label": "Dict Lookup", "value": "O(1)", "pct": 18},
+        ]
+        if is_code_episode
+        else [
+            {"label": "Direct Pour (Wet)", "value": "Fails", "pct": 92},
+            {"label": "Cofferdam (Dry)", "value": "100% Solid", "pct": 22},
+        ]
+    )
+
     scenes.append(
         SceneBlock(
             scene_id="scene-4-stat",
             template="stat_compare",
             start_ms=hook_dur + slice_dur * 2,
             duration_ms=max(2000, last_dur),
-            heading="Complexity Impact",
+            heading="Before vs After" if not is_code_episode else "Complexity Impact",
             subtext=episode.source_badge,
-            bar_values=[
-                {"label": "List Search", "value": "O(n)", "pct": 92},
-                {"label": "Dict Lookup", "value": "O(1)", "pct": 18},
-            ],
+            bar_values=bar_values,
         )
     )
     return scenes

@@ -27,6 +27,7 @@
   "audio": {
     "voice_provider": "kokoro",
     "voice_id": "hf_alpha",
+    "speed": 1.08,
     "target_lufs": -14
   }
 }

@@ -19,6 +19,7 @@ from src.db import SupabaseLedger
 from src.media.aligner import align_audio_to_display
 from src.media.captions import write_srt
 from src.media.composer import compose_hyperframes_html
+from src.media.image_gen import generate_scene_image
 from src.media.render import render_pipeline
 from src.media.tts_kokoro import KokoroTTSProvider
 from src.media.tts_piper import PiperTTSProvider
@@ -69,6 +70,15 @@ def run_render_for_episode(approved_path: Path, dry_run: bool = False, cleanup_b
         total_duration_ms=total_duration_ms,
         dry_run=effective_dry_run,
     )
+
+    assets_dir = build_dir / "assets"
+    assets_dir.mkdir(parents=True, exist_ok=True)
+    for idx, sc in enumerate(scene_spec.scenes):
+        if sc.image_prompt and not sc.image_path:
+            img_out = assets_dir / f"scene_{idx + 1}.jpg"
+            generated = generate_scene_image(sc.image_prompt, img_out)
+            if generated is not None:
+                sc.image_path = f"./assets/{img_out.name}"
 
     compose_hyperframes_html(
         spec=scene_spec,

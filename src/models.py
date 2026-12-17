@@ -90,6 +90,8 @@ class SceneBlock(BaseModel):
     bar_values: list[dict[str, str | float]] = Field(default_factory=list, max_length=4)
     highlight_words: list[str] = Field(default_factory=list, max_length=6)
     svg_markup: Optional[str] = None
+    image_prompt: Optional[str] = None
+    image_path: Optional[str] = None
 
 
 class SceneSpec(BaseModel):

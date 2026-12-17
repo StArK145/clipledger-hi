@@ -394,6 +394,17 @@
           );
         }
 
+        const clipDur = Math.max(2, parseFloat(clip.getAttribute("data-duration") || "6") || 6);
+        const storyImgs = clip.querySelectorAll(".story-img-motion");
+        if (storyImgs.length > 0) {
+          masterTl.fromTo(
+            storyImgs,
+            { scale: 1.0, x: -12, y: 0 },
+            { scale: 1.14, x: 12, y: -10, duration: clipDur, ease: "none" },
+            startSec
+          );
+        }
+
         const staggerItems = clip.querySelectorAll(".stagger-item");
         if (staggerItems.length > 0) {
           masterTl.fromTo(

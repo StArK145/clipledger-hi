@@ -14,7 +14,14 @@
     </div>
 
     <div class="iso-card" style="padding: 18px; overflow: hidden; background: var(--bg-primary);">
-      {% if scene.svg_markup %}
+      {% if scene.image_path %}
+      <img
+        class="story-img-motion"
+        src="{{ scene.image_path | e }}"
+        alt="{{ scene.heading | e }}"
+        style="width: 900px; height: 760px; max-width: 100%; object-fit: cover; border-radius: 18px; display: block;"
+      />
+      {% elif scene.svg_markup %}
       {{ scene.svg_markup | safe }}
       {% endif %}
     </div>

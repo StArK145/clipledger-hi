@@ -98,6 +98,10 @@ def _cofferdam_story_scenes(episode: EpisodeScript, total_duration_ms: int) -> l
             heading="01 • FLOWING RIVER",
             subtext="तेज़ बहाव में सीधा cement बह जाता है",
             svg_markup=svg_1,
+            image_prompt=(
+                "3D Blender cutaway illustration of a fast flowing blue river with concrete being poured "
+                "and washing away in strong currents, clean engineering educational animation style, dramatic lighting, vertical framing"
+            ),
         ),
         SceneBlock(
             scene_id="scene-2-cofferdam-walls",
@@ -107,6 +111,10 @@ def _cofferdam_story_scenes(episode: EpisodeScript, total_duration_ms: int) -> l
             heading="02 • COFFERDAM",
             subtext="Steel Sheet Piles से पानी को चारों ओर से रोका",
             svg_markup=svg_2,
+            image_prompt=(
+                "3D Blender cutaway engineering illustration of interlocking steel sheet piles hammered into a riverbed "
+                "forming a circular watertight cofferdam wall inside a flowing river, crisp architectural lighting"
+            ),
         ),
         SceneBlock(
             scene_id="scene-3-dewatering",
@@ -116,6 +124,10 @@ def _cofferdam_story_scenes(episode: EpisodeScript, total_duration_ms: int) -> l
             heading="03 • DEWATERING",
             subtext="Water Pump से अंदर का सारा पानी बाहर निकाला",
             svg_markup=svg_3,
+            image_prompt=(
+                "3D Blender cutaway engineering illustration of industrial water pumps draining water out of a steel cofferdam "
+                "in a river, revealing a dry excavated riverbed pit inside, clean educational 3D render"
+            ),
         ),
         SceneBlock(
             scene_id="scene-4-pillar-bridge",
@@ -125,6 +137,10 @@ def _cofferdam_story_scenes(episode: EpisodeScript, total_duration_ms: int) -> l
             heading="04 • BRIDGE PILLAR",
             subtext="सूखी नींव में मज़बूत Bridge Pillar तैयार!",
             svg_markup=svg_4,
+            image_prompt=(
+                "3D Blender cutaway engineering illustration of a solid reinforced concrete bridge pier built inside a dry cofferdam "
+                "supporting a modern highway bridge deck over a blue river, cinematic daylight, 3D educational animation"
+            ),
         ),
     ]
 

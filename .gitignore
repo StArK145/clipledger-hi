@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Node / Video Engine
+video_engine/node_modules/
+video_engine/build/
+npm-debug.log*
+
+# Secrets & Local Config
+.env
+.env.*
+!.env.example
+config/theme.json
+
+# Media & Model Weights (never commit binaries)
+*.mp4
+*.wav
+*.mp3
+*.onnx
+*.bin
+*.srt
+*.png
+!episodes/sample-dry-run/**
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

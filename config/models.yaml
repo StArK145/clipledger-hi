@@ -1,0 +1,29 @@
+roles:
+  planner:
+    primary: gemini/gemini-3.5-flash-lite       # Public data only (improves Google products)
+    fallbacks:
+      - groq/openai/gpt-oss-120b                # Chunked < 5,000 tokens only
+      - openrouter/free                         # Replace with active :free ID checked in console
+  scriptwriter:
+    primary: groq/openai/gpt-oss-120b           # strict: true JSON schema
+    fallbacks:
+      - groq/qwen/qwen3.8-27b
+  auditor:
+    primary: groq/qwen/qwen3.8-27b              # Different family from scriptwriter
+    fallbacks:
+      - gemini/gemini-3.8-flash
+  choreographer:
+    primary: groq/openai/gpt-oss-20b            # strict: true JSON -> SceneSpec
+    fallbacks:
+      - cloudflare/@cf/openai/gpt-oss-20b
+  asr_timestamps:
+    primary: groq/whisper-large-v3              # Multilingual (Hindi) word timestamps
+    fallbacks:
+      - groq/whisper-large-v3-turbo
+
+guardrails:
+  groq_same_model_cooldown_sec: 65
+  llm_idle_timeout_sec: 300
+  strip_reasoning_tags: true
+  max_ngram_overlap: 8
+  allow_paid_fallbacks: false

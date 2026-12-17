@@ -1,0 +1,28 @@
+wikipedia_topics:
+  license: "CC BY-SA 4.0"
+  items:
+    - "Binary_search_algorithm"
+    - "Hash_table"
+    - "Recursion_(computer_science)"
+    - "REST"
+    - "B-tree"
+
+official_feeds:
+  - name: "Python Docs / What's New"
+    url: "https://docs.python.org/3/whatsnew/index.html"
+    license: "PSF / 0BSD"
+    type: "official_doc"
+  - name: "MDN Web Docs — JavaScript"
+    url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+    license: "CC BY-SA 2.5"
+    type: "official_doc"
+  - name: "CPython Releases"
+    url: "https://github.com/python/cpython/releases.atom"
+    license: "PSF"
+    type: "official_doc"
+
+single_url_article_policy:
+  respect_robots_txt: true
+  rate_limit_sec: 5
+  allow_bulk_crawl: false
+  attribution_required: true

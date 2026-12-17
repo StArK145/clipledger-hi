@@ -1,0 +1,19 @@
+<section
+  class="clip scene-clip"
+  id="{{ scene.scene_id | e }}"
+  data-start="{{ start_sec }}"
+  data-duration="{{ duration_sec }}"
+  data-track-index="1"
+>
+  <div class="scene-inner">
+    <span class="part-pill">{{ part_label | e }}</span>
+    <h1 class="heading" style="font-size: calc(var(--title-px) * 1.12); color: var(--text-primary);">
+      {{ scene.heading | e }}
+    </h1>
+    {% if scene.subtext %}
+    <div class="card" style="border-color: var(--accent-primary);">
+      <p class="subtext" style="color: var(--text-primary);">{{ scene.subtext | e }}</p>
+    </div>
+    {% endif %}
+  </div>
+</section>

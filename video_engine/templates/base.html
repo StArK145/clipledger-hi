@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1.0" />
+  <title>{{ title | e }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-primary: {{ theme.palette.bg_primary }};
+      --bg-surface: {{ theme.palette.bg_surface }};
+      --text-primary: {{ theme.palette.text_primary }};
+      --text-muted: {{ theme.palette.text_muted }};
+      --accent-primary: {{ theme.palette.accent_primary }};
+      --accent-secondary: {{ theme.palette.accent_secondary }};
+      --accent-warn: {{ theme.palette.accent_warn }};
+      --border-color: {{ theme.palette.border }};
+
+      --font-hindi: {{ theme.typography.font_hindi | safe }};
+      --font-code: {{ theme.typography.font_code | safe }};
+      --title-px: {{ theme.typography.title_px }}px;
+      --body-px: {{ theme.typography.body_px }}px;
+      --code-px: {{ theme.typography.code_px }}px;
+      --caption-px: {{ theme.typography.caption_px }}px;
+
+      --safe-margin-x: {{ theme.layout.safe_margin_x }}px;
+      --safe-top: {{ theme.layout.safe_top }}px;
+      --safe-bottom: {{ theme.layout.safe_bottom }}px;
+      --corner-radius: {{ theme.layout.corner_radius }}px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-hindi);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #composition {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: radial-gradient(circle at 50% 20%, color-mix(in srgb, var(--accent-primary) 12%, var(--bg-primary)), var(--bg-primary) 72%);
+      overflow: hidden;
+    }
+
+    /* Safe-zone stage for 9:16 Shorts/Reels UI overlays */
+    .stage {
+      position: absolute;
+      top: var(--safe-top);
+      left: var(--safe-margin-x);
+      right: var(--safe-margin-x);
+      bottom: calc(var(--safe-bottom) + 180px);
+    }
+
+    .scene-clip {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .scene-inner {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .part-pill {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 2px solid var(--accent-primary);
+      background: color-mix(in srgb, var(--accent-primary) 14%, var(--bg-surface));
+      color: var(--accent-primary);
+      font-family: var(--font-code);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .heading {
+      font-size: var(--title-px);
+      line-height: 1.2;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .subtext {
+      font-size: var(--body-px);
+      line-height: 1.38;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      border-radius: var(--corner-radius);
+      padding: 36px;
+    }
+
+    .code-block {
+      font-family: var(--font-code);
+      font-size: var(--code-px);
+      line-height: 1.45;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Synchronized Caption Track */
+    .caption-layer {
+      position: absolute;
+      left: var(--safe-margin-x);
+      right: var(--safe-margin-x);
+      bottom: calc(var(--safe-bottom) + 24px);
+      min-height: 130px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px 14px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .caption-word-clip {
+      display: inline-block;
+    }
+
+    .caption-word-inner {
+      display: inline-block;
+      font-size: var(--caption-px);
+      font-weight: 700;
+      line-height: 1.25;
+      padding: 6px 14px;
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+      border: 2px solid var(--accent-primary);
+      color: var(--text-primary);
+    }
+
+    /* Persistent bottom source badge */
+    .source-badge {
+      position: absolute;
+      left: var(--safe-margin-x);
+      right: var(--safe-margin-x);
+      bottom: calc(var(--safe-bottom) - 56px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .source-badge span {
+      font-family: var(--font-code);
+      font-size: 24px;
+      color: var(--text-muted);
+      background: color-mix(in srgb, var(--bg-surface) 80%, transparent);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 8px 20px;
+    }
+  </style>
+  <script src="{{ gsap_src | default('./node_modules/gsap/dist/gsap.min.js') }}"></script>
+</head>
+<body>
+  <div
+    id="composition"
+    data-composition-id="{{ spec.slug | e }}"
+    data-width="{{ spec.width }}"
+    data-height="{{ spec.height }}"
+    data-fps="{{ spec.fps }}"
+    data-duration="{{ total_duration_sec }}"
+  >
+    <main class="stage">
+      {% for scene in scenes_rendered %}
+      {{ scene | safe }}
+      {% endfor %}
+    </main>
+
+    <section class="caption-layer" aria-label="Captions">
+      {% for cap in captions %}
+      <div
+        id="caption-clip-{{ loop.index0 }}"
+        class="clip caption-word-clip"
+        data-start="{{ cap.start_sec }}"
+        data-duration="{{ cap.duration_sec }}"
+        data-track-index="2"
+      >
+        <span class="caption-word-inner" id="cap-{{ loop.index0 }}">{{ cap.word | e }}</span>
+      </div>
+      {% endfor %}
+    </section>
+
+    <footer class="source-badge">
+      <span>{{ spec.source_badge | e }}</span>
+    </footer>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+
+    (function registerClipLedgerTimelines() {
+      if (typeof gsap === "undefined") {
+        return;
+      }
+
+      const masterTl = gsap.timeline({ paused: true });
+
+      const sceneClips = document.querySelectorAll(".scene-clip");
+      sceneClips.forEach((clip) => {
+        const startSec = parseFloat(clip.getAttribute("data-start") || "0") || 0;
+        const inner = clip.querySelector(".scene-inner");
+        if (inner) {
+          masterTl.fromTo(
+            inner,
+            { opacity: 0, y: 28 },
+            { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" },
+            startSec
+          );
+        }
+        const bars = clip.querySelectorAll(".stat-bar-fill");
+        bars.forEach((bar) => {
+          const targetWidth = bar.getAttribute("data-target-width") || "80%";
+          masterTl.fromTo(
+            bar,
+            { width: "0%" },
+            { width: targetWidth, duration: 0.85, ease: "power2.out" },
+            startSec + 0.15
+          );
+        });
+      });
+
+      window.__timelines["{{ spec.slug | e }}"] = masterTl;
+    })();
+  </script>
+</body>
+</html>

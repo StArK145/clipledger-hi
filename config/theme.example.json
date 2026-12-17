@@ -1,0 +1,32 @@
+{
+  "name": "starter-dark-dev",
+  "palette": {
+    "bg_primary": "#0D1117",
+    "bg_surface": "#161B22",
+    "text_primary": "#F0F6FC",
+    "text_muted": "#9CA3AF",
+    "accent_primary": "#38BDF8",
+    "accent_secondary": "#22C55E",
+    "accent_warn": "#F59E0B",
+    "border": "#30363D"
+  },
+  "typography": {
+    "font_hindi": "'Noto Sans Devanagari', sans-serif",
+    "font_code": "'JetBrains Mono', monospace",
+    "title_px": 74,
+    "body_px": 46,
+    "code_px": 34,
+    "caption_px": 50
+  },
+  "layout": {
+    "safe_margin_x": 72,
+    "safe_top": 180,
+    "safe_bottom": 340,
+    "corner_radius": 24
+  },
+  "audio": {
+    "voice_provider": "kokoro",
+    "voice_id": "hf_alpha",
+    "target_lufs": -14
+  }
+}

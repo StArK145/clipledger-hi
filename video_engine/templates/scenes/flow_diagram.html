@@ -1,0 +1,31 @@
+<section
+  class="clip scene-clip"
+  id="{{ scene.scene_id | e }}"
+  data-start="{{ start_sec }}"
+  data-duration="{{ duration_sec }}"
+  data-track-index="1"
+>
+  <div class="scene-inner">
+    <h2 class="heading">{{ scene.heading | e }}</h2>
+    {% if scene.subtext %}
+    <p class="subtext">{{ scene.subtext | e }}</p>
+    {% endif %}
+    <div style="display: flex; flex-direction: column; gap: 18px;">
+      {% for step in scene.items %}
+      <div class="card" style="padding: 26px 32px; border-left: 8px solid var(--accent-primary);">
+        <div style="font-family: var(--font-code); font-size: 24px; color: var(--accent-primary); margin-bottom: 6px;">
+          STEP {{ loop.index }}
+        </div>
+        <div style="font-size: var(--body-px); color: var(--text-primary); line-height: 1.32;">
+          {{ step | e }}
+        </div>
+      </div>
+      {% if not loop.last %}
+      <div style="text-align: center; font-family: var(--font-code); font-size: 32px; color: var(--accent-secondary);">
+        ↓
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

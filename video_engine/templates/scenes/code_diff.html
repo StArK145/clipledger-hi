@@ -1,0 +1,30 @@
+<section
+  class="clip scene-clip"
+  id="{{ scene.scene_id | e }}"
+  data-start="{{ start_sec }}"
+  data-duration="{{ duration_sec }}"
+  data-track-index="1"
+>
+  <div class="scene-inner">
+    <h2 class="heading">{{ scene.heading | e }}</h2>
+    {% if scene.subtext %}
+    <p class="subtext">{{ scene.subtext | e }}</p>
+    {% endif %}
+    {% if scene.code_before %}
+    <div class="card" style="border-color: var(--accent-warn);">
+      <div style="font-family: var(--font-code); font-size: 24px; color: var(--accent-warn); margin-bottom: 12px; font-weight: 700;">
+        BEFORE
+      </div>
+      <pre class="code-block">{{ scene.code_before | e }}</pre>
+    </div>
+    {% endif %}
+    {% if scene.code_after %}
+    <div class="card" style="border-color: var(--accent-secondary);">
+      <div style="font-family: var(--font-code); font-size: 24px; color: var(--accent-secondary); margin-bottom: 12px; font-weight: 700;">
+        AFTER
+      </div>
+      <pre class="code-block">{{ scene.code_after | e }}</pre>
+    </div>
+    {% endif %}
+  </div>
+</section>

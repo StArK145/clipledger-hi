@@ -1,0 +1,15 @@
+{
+  "name": "clipledger-hi-video-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HyperFrames + GSAP HTML/CSS video composition engine for ClipLedger-HI",
+  "scripts": {
+    "lint": "hyperframes lint build",
+    "check": "hyperframes check build --json"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "hyperframes": "^0.9.92"
+  }
+}
